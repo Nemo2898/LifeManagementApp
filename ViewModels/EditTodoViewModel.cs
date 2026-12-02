@@ -30,13 +30,21 @@ public partial class EditTodoViewModel : ObservableObject
         // Reject empty titles - a hard requirement of rubric section 1
         if (string.IsNullOrWhiteSpace(Title))
             throw new ArgumentException("Title must not be empty.");
+
+        if (Original is not null)
+        {
+            Original.Title = Title.Trim();
+            Original.Priority = (int)Priority;
+            Original.DueDate = DueDate?.DateTime ?? DateTime.Today;
+            return Original;
+        }
+
         return new TodoItem
         {
-            Id = Original?.Id ?? 0,
             Title = Title.Trim(),
             Priority = (int)Priority,
             DueDate = DueDate?.DateTime ?? DateTime.Today,
-            IsDone = Original?.IsDone ?? false
+            IsDone = false
         };
     }
 }

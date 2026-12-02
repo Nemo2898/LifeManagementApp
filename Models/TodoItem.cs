@@ -9,4 +9,6 @@ public class TodoItem
     public int Priority { get; set; } = 3;            // 1 (highest) - 5 (lowest)
     public DateTime DueDate { get; set; } = DateTime.Today;
     public bool IsDone { get; set; }                  // Done or not
+
+    public override string ToString() => $"[P{Priority}] {Title} (due {DueDate:yyyy-MM-dd})";
 }
